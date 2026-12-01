@@ -1,0 +1,37 @@
+# Generated files
+build/
+build-*/
+build_firmware/
+bin/
+out/
+output/
+tmp/
+*.exe
+*.o
+*.obj
+*.a
+*.elf
+*.hex
+*.map
+*.dis
+
+# Intentional historical binary distributed with this project
+!windows/prebuilt/mic_mute_bridge.exe
+
+# Local settings, caches, and credentials
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+__pycache__/
+*.py[cod]
+*.swp
+*.bak
+*~
+.env
+.env.*
+*.pem
+*.key
+
+# Historical patch output
+archive/desktop_media_controller_v2.bin
