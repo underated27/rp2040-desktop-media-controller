@@ -148,17 +148,19 @@ The superloop services TinyUSB, polls inputs when the millisecond counter advanc
 
 ## Verification
 
-The 25 existing scenarios passed locally with Apple Clang on Apple Silicon on **2 December 2026**. The [test plan](docs/TEST_PLAN.md) records scope and hardware checks.
+The 25 existing scenarios passed locally with Apple Clang on Apple Silicon and in GitHub Actions on Ubuntu and macOS on **2 December 2026**. The [test plan](docs/TEST_PLAN.md) records scope and hardware checks.
 
 | Layer | Evidence and limits |
 | --- | --- |
 | Debounce, encoder, mode, mapping, event queue | 21 host scenarios compile the production C modules |
 | HID sequencing | 4 scenarios exercise a simulated dispatcher, not `hid_controller.c` or physical USB |
-| Pico firmware | CI build configured against SDK 2.1.1; check the live workflow result |
-| Windows companion | Windows build job configured; endpoint behavior requires Windows hardware testing |
+| Pico firmware | ARM cross-build passed against SDK 2.1.1; UF2, ELF, and BIN generated in CI |
+| Windows companion | MSVC C build passed and executable generated in CI; endpoint behavior still requires hardware testing |
 | Physical board | Bench checklist included; no new electrical or on-target verification performed during repository preparation |
 
 Host test success does not establish complete firmware coverage. Endpoint send failures, queue saturation in the integrated application, mode-switch release handling, and real reconnect behavior still require direct production-driver and hardware validation. See [known limitations](docs/KNOWN_LIMITATIONS.md).
+
+Fresh builds can be downloaded from the artifacts section of the [Checks run](https://github.com/underated27/rp2040-desktop-media-controller/actions/runs/46726027086). Hardware operation has not been re-tested during repository preparation.
 
 ## Repository guide
 
