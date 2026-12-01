@@ -21,7 +21,7 @@ The four HID scenarios do not link `src/usb/hid_controller.c`; descriptor encodi
 - ARM firmware cross-build against SDK 2.1.1, with UF2/ELF/BIN artifacts retained by CI.
 - Windows C companion compilation using MSVC, with the executable retained by CI.
 
-The ARM toolchain and Windows environment were not available locally during preparation. Report these as verified only after the corresponding workflow succeeds. Supplied old binaries alone are not evidence of a new source build.
+The ARM toolchain and Windows environment were not available locally during preparation. GitHub Actions verified the ARM firmware cross-build with SDK 2.1.1 and the Windows companion with MSVC; the native suite also passed on Ubuntu and macOS. The Windows build required explicit linker arguments and local Core Audio GUID definitions checked against Microsoft SDK headers. See the [Checks run](https://github.com/underated27/rp2040-desktop-media-controller/actions/runs/46726027086) and its job logs/artifacts. Supplied old binaries remain separately labeled and are not used as evidence of these source builds.
 
 ## Physical acceptance checklist
 
