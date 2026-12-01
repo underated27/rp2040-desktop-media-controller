@@ -191,6 +191,3 @@ Fresh builds can be downloaded from the artifacts section of the [Checks run](ht
 
 The original reports are preserved unchanged and may describe older firmware revisions. Current source and Markdown documentation take precedence for build commands and control behavior. No repository-wide license has been selected; third-party files retain their own notices.
 
-## Credits
-
-The accompanying conference report credits **Harris Mohammed, Kiran S, and Abhijay K K**, with **Dr. Shanmugasundaram M**, School of Electronics Engineering, Vellore Institute of Technology. See the original [conference report](docs/reports/conference-report.pdf) for the full author block.
