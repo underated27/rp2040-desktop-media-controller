@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="880" viewBox="0 0 1000 880">
+  <rect width="1000" height="880" fill="#f8fafc"/>
+  <style>
+    .title{font:700 29px Arial,sans-serif;fill:#0f172a}.head{font:700 20px Arial,sans-serif;fill:#0f172a}
+    .label{font:600 16px Arial,sans-serif;fill:#0f172a}.note{font:14px Arial,sans-serif;fill:#475569}
+    .board{fill:#dbeafe;stroke:#2563eb;stroke-width:3}.part{fill:#fff;stroke:#64748b;stroke-width:2}
+    .pin{fill:#fff;stroke:#0f172a;stroke-width:2}.sig{fill:none;stroke:#e11d48;stroke-width:4}
+    .power{fill:none;stroke:#7c3aed;stroke-width:4}.gnd{fill:none;stroke:#15803d;stroke-width:4}
+    .contact{fill:none;stroke:#0f172a;stroke-width:3;stroke-linecap:round}
+  </style>
+  <text class="title" x="500" y="39" text-anchor="middle">Pico H + KY-040 media controller connections</text>
+
+  <!-- Supply line runs above the board; ground bus runs below -->
+  <path class="power" d="M50 360 H18 V64 H965 V350 H930"/>
+  <path class="gnd" d="M50 395 H30 V805 H975 V175 H930"/>
+  <text class="head" x="500" y="835" text-anchor="middle">COMMON GROUND</text>
+
+  <!-- KY-040 module -->
+  <rect class="part" x="50" y="145" width="310" height="265" rx="14"/>
+  <text class="head" x="205" y="180" text-anchor="middle">KY-040 rotary encoder</text>
+  <text class="note" x="205" y="202" text-anchor="middle">Use the printed labels on your module</text>
+  <circle class="pin" cx="352" cy="230" r="7"/><text class="label" x="327" y="236" text-anchor="end">CLK</text>
+  <circle class="pin" cx="352" cy="275" r="7"/><text class="label" x="327" y="281" text-anchor="end">DT</text>
+  <circle class="pin" cx="352" cy="320" r="7"/><text class="label" x="327" y="326" text-anchor="end">SW</text>
+  <circle class="pin" cx="50" cy="360" r="7"/><text class="label" x="75" y="366">+ (3.3 V)</text>
+  <circle class="pin" cx="50" cy="395" r="7"/><text class="label" x="75" y="401">GND</text>
+
+  <!-- Pico, oriented with USB at top. All three switch GPIOs are on the LEFT. -->
+  <rect class="board" x="600" y="120" width="330" height="660" rx="18"/>
+  <rect class="part" x="705" y="90" width="120" height="48" rx="7"/>
+  <text class="note" x="765" y="119" text-anchor="middle">USB</text>
+  <text class="head" x="765" y="158" text-anchor="middle">Raspberry Pi Pico H</text>
+  <text class="note" x="765" y="755" text-anchor="middle">GP6, GP7, GP8 are on the LEFT edge</text>
+
+  <circle class="pin" cx="600" cy="230" r="8"/><text class="label" x="625" y="236">GP2 · pin 4</text>
+  <circle class="pin" cx="600" cy="275" r="8"/><text class="label" x="625" y="281">GP3 · pin 5</text>
+  <circle class="pin" cx="600" cy="320" r="8"/><text class="label" x="625" y="326">GP4 · pin 6</text>
+  <circle class="pin" cx="600" cy="500" r="8"/><text class="label" x="625" y="506">GP6 · pin 9</text>
+  <circle class="pin" cx="600" cy="590" r="8"/><text class="label" x="625" y="596">GP7 · pin 10</text>
+  <circle class="pin" cx="600" cy="680" r="8"/><text class="label" x="625" y="686">GP8 · pin 11</text>
+  <circle class="pin" cx="930" cy="175" r="8"/><text class="label" x="905" y="181" text-anchor="end">GND · pin 38</text>
+  <circle class="pin" cx="930" cy="350" r="8"/><text class="label" x="905" y="356" text-anchor="end">3V3(OUT) · pin 36</text>
+
+  <!-- Encoder signals -->
+  <path class="sig" d="M359 230 H592"/>
+  <path class="sig" d="M359 275 H592"/>
+  <path class="sig" d="M359 320 H592"/>
+
+  <!-- Three momentary switches: left terminal to ground, right to GPIO -->
+  <rect class="part" x="50" y="465" width="310" height="70" rx="12"/>
+  <text class="label" x="205" y="486" text-anchor="middle">Switch 1 · Previous / Copy</text>
+  <circle class="pin" cx="80" cy="510" r="7"/><circle class="pin" cx="330" cy="510" r="7"/>
+  <path class="contact" d="M88 510 L310 492"/>
+  <path class="gnd" d="M73 510 H30"/><path class="sig" d="M337 510 H430 V500 H592"/>
+
+  <rect class="part" x="50" y="555" width="310" height="70" rx="12"/>
+  <text class="label" x="205" y="576" text-anchor="middle">Switch 2 · Next / Paste</text>
+  <circle class="pin" cx="80" cy="600" r="7"/><circle class="pin" cx="330" cy="600" r="7"/>
+  <path class="contact" d="M88 600 L310 582"/>
+  <path class="gnd" d="M73 600 H30"/><path class="sig" d="M337 600 H470 V590 H592"/>
+
+  <rect class="part" x="50" y="645" width="310" height="70" rx="12"/>
+  <text class="label" x="205" y="666" text-anchor="middle">Switch 3 · Play/Pause / Mic mute</text>
+  <circle class="pin" cx="80" cy="690" r="7"/><circle class="pin" cx="330" cy="690" r="7"/>
+  <path class="contact" d="M88 690 L310 672"/>
+  <path class="gnd" d="M73 690 H30"/><path class="sig" d="M337 690 H510 V680 H592"/>
+
+  <text class="note" x="500" y="863" text-anchor="middle">Connect KY-040 + to Pico 3V3(OUT), never to USB 5 V.</text>
+</svg>
