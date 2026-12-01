@@ -14,13 +14,23 @@
 #define WIN32_LEAN_AND_MEAN
 #define COBJMACROS
 #include <windows.h>
-#include <initguid.h>
 #include <mmdeviceapi.h>
 #include <endpointvolume.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
+
+/* Windows SDK interface IDs, stored locally so plain C builds do not depend
+ * on SDK-specific UUID library exports. Values match Microsoft's SDK headers:
+ * mmdeviceapi.h and endpointvolume.h.
+ */
+static const CLSID PICO_CLSID_DEVICE_ENUMERATOR =
+    {0xbcde0395, 0xe52f, 0x467c, {0x8e, 0x3d, 0xc4, 0x57, 0x92, 0x91, 0x69, 0x2e}};
+static const IID PICO_IID_DEVICE_ENUMERATOR =
+    {0xa95664d2, 0x9614, 0x4f35, {0xa7, 0x46, 0xde, 0x8d, 0xb6, 0x36, 0x17, 0xe6}};
+static const IID PICO_IID_ENDPOINT_VOLUME =
+    {0x5cdf2c82, 0x841e, 0x4546, {0x97, 0x22, 0x0c, 0xf7, 0x40, 0x78, 0x22, 0x9a}};
 
 #define REPORT_ID_CONSUMER 2u
 #define MIC_TRIGGER_USAGE 0x029Fu
@@ -61,14 +71,14 @@ static void toggle_default_microphone(void)
     BOOL muted = FALSE;
     HRESULT hr;
 
-    hr = CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_INPROC_SERVER,
-                          &IID_IMMDeviceEnumerator, (void **)&enumerator);
+    hr = CoCreateInstance(&PICO_CLSID_DEVICE_ENUMERATOR, NULL, CLSCTX_INPROC_SERVER,
+                          &PICO_IID_DEVICE_ENUMERATOR, (void **)&enumerator);
     if (SUCCEEDED(hr)) {
         hr = IMMDeviceEnumerator_GetDefaultAudioEndpoint(
             enumerator, eCapture, eCommunications, &device);
     }
     if (SUCCEEDED(hr)) {
-        hr = IMMDevice_Activate(device, &IID_IAudioEndpointVolume,
+        hr = IMMDevice_Activate(device, &PICO_IID_ENDPOINT_VOLUME,
                                 CLSCTX_ALL, NULL, (void **)&volume);
     }
     if (SUCCEEDED(hr)) hr = IAudioEndpointVolume_GetMute(volume, &muted);
