@@ -18,6 +18,8 @@ cl /TC /W4 /O2 mic_mute_bridge.c /Fe:mic_mute_bridge.exe /link ole32.lib uuid.li
 
 The [Checks workflow](https://github.com/underated27/rp2040-desktop-media-controller/actions/workflows/ci.yml) also compiles this source on Windows and uploads the result as an artifact. A successful build does not validate endpoint behavior.
 
+The source stores the three required Core Audio GUIDs as local constants so plain C linking works with both Windows SDK and MinGW-w64 header conventions. The values match Microsoft's [mmdeviceapi.h](https://github.com/microsoft/win32metadata/blob/main/generation/WinSDK/RecompiledIdlHeaders/um/mmdeviceapi.h) and [endpointvolume.h](https://github.com/microsoft/win32metadata/blob/main/generation/WinSDK/RecompiledIdlHeaders/um/endpointvolume.h). The MSVC build was verified in [GitHub Actions](https://github.com/underated27/rp2040-desktop-media-controller/actions/runs/46726027086); microphone operation still needs a physical Windows test.
+
 ## Run
 
 Run the compiled `mic_mute_bridge.exe` and leave its console open. Hold the encoder button for about a second to enter Macro mode (LED on), then press Switch 3. Each press toggles the **default Windows communications recording endpoint**. Close the console to stop it; it is not installed as a startup service. Run one helper instance only.
