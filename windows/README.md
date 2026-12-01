@@ -13,7 +13,7 @@ gcc -std=c11 -O2 -Wall -Wextra mic_mute_bridge.c -o mic_mute_bridge.exe -lole32 
 Or in a Visual Studio Developer Command Prompt:
 
 ```bat
-cl /TC /W4 /O2 mic_mute_bridge.c /Fe:mic_mute_bridge.exe ole32.lib uuid.lib user32.lib
+cl /TC /W4 /O2 mic_mute_bridge.c /Fe:mic_mute_bridge.exe /link ole32.lib uuid.lib user32.lib
 ```
 
 The [Checks workflow](https://github.com/underated27/rp2040-desktop-media-controller/actions/workflows/ci.yml) also compiles this source on Windows and uploads the result as an artifact. A successful build does not validate endpoint behavior.
