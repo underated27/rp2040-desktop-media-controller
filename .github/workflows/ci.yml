@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Compile and run 25 native scenarios
@@ -26,7 +26,7 @@ jobs:
     name: RP2040 firmware (SDK 2.1.1)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Install ARM build tools
@@ -56,7 +56,7 @@ jobs:
     name: Windows C companion
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Compile with MSVC
@@ -65,7 +65,7 @@ jobs:
           for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
           if errorlevel 1 exit /b 1
           if not exist build-windows mkdir build-windows
-          cl /TC /W4 /O2 windows\mic_mute_bridge.c /Fe:build-windows\mic_mute_bridge.exe /Fo:build-windows\mic_mute_bridge.obj ole32.lib uuid.lib user32.lib
+          cl /TC /W4 /O2 windows\mic_mute_bridge.c /Fe:build-windows\mic_mute_bridge.exe /Fo:build-windows\mic_mute_bridge.obj /link ole32.lib uuid.lib user32.lib
       - uses: actions/upload-artifact@v4
         with:
           name: windows-mic-mute-bridge
